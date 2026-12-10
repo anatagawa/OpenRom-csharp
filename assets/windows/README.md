@@ -1,4 +1,4 @@
-# Outils externes (Windows)
+﻿# Outils externes (Windows)
 
 Déposer ici les exécutables utilisés par les conversions. Ils ne sont pas fournis avec le dépôt :
 chacun a sa propre licence et doit être récupéré auprès de son projet d'origine.

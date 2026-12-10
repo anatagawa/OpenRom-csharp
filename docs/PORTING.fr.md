@@ -1,4 +1,4 @@
-# Notes de portage (français)
+﻿# Notes de portage (français)
 
 Portage en C# / .NET 9 d'[OpenROM](https://github.com/M5Devs/OpenROM) de M5 Dev, une boîte à outils de
 gestion de ROMs et d'images disque (conversion, compression, patchs, renommage). Version portée : 3.9.0 (étiquette `v3.9.0`, commit `d60206a` ; le fichier `VERSION` du dépôt d'origine y indique encore 3.7.0).
