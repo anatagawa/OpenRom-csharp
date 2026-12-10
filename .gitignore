@@ -1,0 +1,25 @@
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+
+# Third-party tools dropped in by the user
+assets/windows/*
+!assets/windows/README.md
+
+# Local publish output and release archives
+/publish/
+/OpenROM/
+/OpenROM Lite/
+*.7z
+
+# Game dumps used for testing (never commit ROMs)
+*.bin
+*.cue
+*.iso
+*.chd
+*.gdi
+*.toc
+/A.III. - A Ressha de Ikou III (JP)/
+/Bomberman '94 (JP)/

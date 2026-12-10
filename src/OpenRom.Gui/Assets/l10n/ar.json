@@ -1,0 +1,228 @@
+{
+  "@@locale": "ar",
+  "appTitle": "OpenROM",
+  "appSubtitle": "حزمة تحويل ROM الشاملة",
+  "convertButton": "تحويل",
+  "convertButtonWithCount": "تحويل ({count} ملفات)",
+  "@convertButtonWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dropZoneHint": "اسحب وافلت ملفات ROM هنا",
+  "dropZoneSubHint": "أو اضغط للتصفح",
+  "settingsTitle": "إعدادات التحويل",
+  "outputFormat": "صيغة الإخراج",
+  "compressionLevel": "مستوى الضغط",
+  "compressionNormal": "عادي",
+  "compressionHigh": "عالي",
+  "compressionMax": "أقصى ضغط",
+  "postProcessing": "معالجة بعد التحويل",
+  "verifyAfterConversion": "التحقق بعد التحويل",
+  "outputDestination": "وجهة الإخراج",
+  "browse": "تصفح",
+  "statusWaiting": "في الانتظار...",
+  "statusConverting": "جاري التحويل...",
+  "statusDone": "تم",
+  "statusFailed": "فشل",
+  "aboutTitle": "عن OpenROM",
+  "settingsScreen": "الإعدادات",
+  "aboutScreen": "عن التطبيق",
+  "themeScreen": "المظاهر",
+  "errorCoreNotFound": "لم يتم العثور على openrom-core. يرجى إعادة تنزيل الملف المضغوط الكامل.",
+  "errorUnsupportedFormat": "صيغة الملف هذه غير مدعومة.",
+  "errorDiskSpace": "لا توجد مساحة كافية على القرص لهذا التحويل.",
+  "errorToolFailed": "تعطلت أداة التحويل (chdman/maxcso) بشكل غير متوقع.",
+  "errorConversionFailed": "فشل التحويل. قد يكون ملف ROM تالفًا.",
+  "errorFileNotFound": "الملف المدخل تم نقله أو حذفه.",
+  "errorOutputDirNotFound": "مجلد الإخراج المحدد لم يعد موجوداً.",
+  "errorPermissionDenied": "لا يملك OpenROM أذونات الكتابة في مجلد الإخراج.",
+  "errorCorruptedFile": "يبدو أن الملف تالف أو بحجم 0 بايت.",
+  "errorUnknown": "حدث خطأ غير متوقع.",
+  "errorDetailsLabel": "التفاصيل",
+  "retryButton": "إعادة المحاولة",
+  "closeButton": "إغلاق",
+  "reportBugButton": "الإبلاغ عن خطأ",
+  "clearQueue": "مسح قائمة الانتظار",
+  "removeFile": "إزالة",
+  "openOutputFolder": "فتح مجلد الإخراج",
+  "patcherTitle": "مطبق التصحيحات",
+  "patcherRomFile": "ملف الـ ROM",
+  "patcherPatchFile": "ملف التصحيح",
+  "patcherOutputFile": "ملف الإخراج",
+  "patcherSameFolder": "نفس مجلد الـ ROM",
+  "patcherIgnoreChecksum": "تجاهل أخطاء المجموع الخانتين (Checksum)",
+  "patcherApplyButton": "تطبيق التصحيح",
+  "patcherSuccess": "تم تطبيق التصحيح بنجاح!",
+  "patcherFormat": "الصيغة",
+  "patcherChecksumPassed": "تم الاجتياز",
+  "patcherChecksumSkipped": "تم التخطي",
+  "patcherDropHint": "اسحب وأسقط ملفات الـ ROM والتصحيح هنا",
+  "toolsTitle": "الأدوات",
+  "compressorTitle": "ضاغط ROM",
+  "compressorAddFiles": "إضافة ملفات",
+  "compressorAddFolder": "إضافة مجلد",
+  "compressorOutputFormat": "تنسيق الإخراج",
+  "compressorLevel": "مستوى الضغط",
+  "compressorLevelFast": "سريع",
+  "compressorLevelNormal": "عادي",
+  "compressorLevelUltra": "فائق",
+  "compressorDeleteSource": "حذف المصدر بعد الانتهاء",
+  "compressorSameFolder": "نفس مجلد المصدر",
+  "compressorButton": "ضغط ({count} ملفات)",
+  "@compressorButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compressorSkipped": "تم التخطي (مضغوط بالفعل)",
+  "m3uTitle": "مولد قائمة M3U",
+  "m3uDropHint": "أفلت ملفات الأقراص هنا",
+  "m3uOutputLabel": "مجلد الإخراج",
+  "m3uButton": "إنشاء M3U",
+  "m3uSuccess": "تم الإنشاء: {filename}",
+  "@m3uSuccess": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "cueGeneratorTitle": "مولد CUE",
+  "cueGeneratorBinFile": "ملف BIN",
+  "cueGeneratorDetectedMode": "النمط المكتشف",
+  "cueGeneratorButton": "إنشاء CUE",
+  "cueGeneratorSuccess": "تم الإنشاء: {filename}",
+  "@cueGeneratorSuccess": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "binMergerTitle": "دمج BIN",
+  "binMergerCueFile": "ملف CUE (متعدد المسارات)",
+  "binMergerDetected": "تم اكتشاف: {count} ملفات BIN",
+  "@binMergerDetected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "binMergerButton": "دمج ملفات BIN",
+  "binMergerSuccess": "تم الدمج: {filename}",
+  "@binMergerSuccess": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "headerRemoverTitle": "مزيل الترويسة",
+  "headerRemoverSystem": "النظام",
+  "headerRemoverFound": "تم العثور على ترويسة",
+  "headerRemoverNotFound": "لم يتم العثور على ترويسة",
+  "headerRemoverConfidence": "مستوى الثقة",
+  "headerRemoverBackup": "الاحتفاظ بنسخة احتياطية (.bak)",
+  "headerRemoverButton": "إزالة الترويسة",
+  "headerRemoverSuccess": "ROM نظيف: {filename}",
+  "@headerRemoverSuccess": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "headerRemoverNoHeader": "لم يتم اكتشاف ترويسة ناسخة.",
+  "dreamcastTitle": "دريم كاست",
+  "dreamcastDcpTab": "تطبيق DCP",
+  "dreamcastIpbinTab": "محرر IP.BIN",
+  "dreamcastGdiTab": "معلومات GDI",
+  "dreamcastDiscDir": "مجلد القرص",
+  "dreamcastDcpFile": "ملف رقعة DCP",
+  "dreamcastOutputDir": "مجلد الإخراج",
+  "dreamcastApplyButton": "تطبيق رقعة DCP",
+  "dreamcastApplySuccess": "تم تطبيق الرقعة بنجاح!",
+  "dreamcastIpbinFile": "ملف IP.BIN أو GDI",
+  "dreamcastIpbinLoad": "تحميل",
+  "dreamcastIpbinSave": "حفظ التغييرات",
+  "dreamcastIpbinTitle": "اسم اللعبة",
+  "dreamcastIpbinProductNumber": "رقم المنتج",
+  "dreamcastIpbinVersion": "الإصدار",
+  "dreamcastIpbinDate": "تاريخ الإصدار",
+  "dreamcastIpbinRegion": "المنطقة",
+  "dreamcastIpbinRegionJapan": "اليابان",
+  "dreamcastIpbinRegionUSA": "الولايات المتحدة",
+  "dreamcastIpbinRegionEurope": "أوروبا",
+  "dreamcastIpbinRegionFree": "كل المناطق",
+  "dreamcastIpbinVga": "تفعيل VGA",
+  "dreamcastIpbinSaveSuccess": "تم حفظ IP.BIN بنجاح!",
+  "dreamcastGdiFile": "ملف GDI",
+  "dreamcastGdiLoad": "تحميل GDI",
+  "dreamcastGdiTracks": "المسارات",
+  "dreamcastGdiTrackNum": "مسار",
+  "dreamcastGdiTrackLba": "LBA",
+  "dreamcastGdiTrackType": "النوع",
+  "dreamcastGdiTrackSize": "حجم القطاع",
+  "dreamcastGdiTrackFile": "المِلَفّ",
+  "dreamcastGdiAudio": "صوت",
+  "dreamcastGdiData": "بيانات",
+  "dreamcastSameFolder": "نفس مجلد المصدر",
+  "dreamcastBrowse": "استعراض",
+  "onlineFeaturesSection": "الميزات الإلكترونية",
+  "onlineFeaturesSub": "جميع الميزات اختيارية. لا يتم جمع أي بيانات بدون موافقتك.",
+  "autoUpdateTitle": "التحقق من التحديثات تلقائياً",
+  "autoUpdateSub": "يتحقق من GitHub عند بدء التشغيل للكشف عن إصدار أحدث",
+  "autoUpdateCheckNow": "تحقق الآن",
+  "autoUpdateUpToDate": "أنت تستخدم أحدث إصدار ({version})",
+  "@autoUpdateUpToDate": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "autoUpdateAvailable": "تحديث متاح: v{version}",
+  "@autoUpdateAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "autoUpdateDownload": "تنزيل",
+  "raSection": "RetroAchievements",
+  "raEnabledTitle": "تفعيل فحص hash لـ RetroAchievements",
+  "raEnabledSub": "يتحقق من دعم ROM قبل تحميله",
+  "raUsername": "اسم المستخدم",
+  "raApiKey": "مفتاح API",
+  "raApiKeyHint": "احصل على مفتاحك من retroachievements.org/settings",
+  "raHashChecking": "جارٍ فحص الـ hash...",
+  "raHashFound": "✅ مدعوم — {title} ({count} إنجاز)",
+  "@raHashFound": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "raHashNotFound": "⚠️ غير موجود على RetroAchievements",
+  "raHashError": "خطأ: {msg}",
+  "@raHashError": {
+    "placeholders": {
+      "msg": {
+        "type": "String"
+      }
+    }
+  },
+  "raViewGame": "عرض على RA",
+  "raSaveCredentials": "حفظ"
+}

@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- OpenROM Lite: the CHD part only (to CHD and back), sharing its UI building blocks with OpenRom.Gui -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- Same root namespace as the full application: the shared sources look their embedded
+         themes and translations up under OpenRom.Gui.Assets -->
+    <RootNamespace>OpenRom.Gui</RootNamespace>
+    <AssemblyName>OpenROM-Lite</AssemblyName>
+    <ApplicationIcon>..\OpenRom.Gui\Assets\icon.ico</ApplicationIcon>
+    <ApplicationManifest>..\OpenRom.Gui\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <!-- Smaller publish output -->
+  <PropertyGroup>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PublishSingleFile)' == 'true' And '$(SelfContained)' == 'true'">
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OpenRom.Core\OpenRom.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Sources shared with the full application -->
+  <ItemGroup>
+    <Page Include="..\OpenRom.Gui\Themes\Styles.xaml" Link="Themes\Styles.xaml" />
+    <Page Include="..\OpenRom.Gui\Views\HomeView.xaml" Link="Views\HomeView.xaml" />
+    <Page Include="..\OpenRom.Gui\Dialogs\AppDialog.xaml" Link="Dialogs\AppDialog.xaml" />
+    <Compile Include="..\OpenRom.Gui\Views\HomeView.xaml.cs" Link="Views\HomeView.xaml.cs" />
+    <Compile Include="..\OpenRom.Gui\Dialogs\AppDialog.xaml.cs" Link="Dialogs\AppDialog.xaml.cs" />
+    <Compile Include="..\OpenRom.Gui\Services\*.cs" Link="Services\%(Filename)%(Extension)" />
+    <Compile Include="..\OpenRom.Gui\Models\*.cs" Link="Models\%(Filename)%(Extension)" />
+    <Compile Include="..\OpenRom.Gui\ViewModels\HomeViewModel.cs" Link="ViewModels\HomeViewModel.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="..\OpenRom.Gui\Assets\icon.ico" Link="Assets\icon.ico" />
+    <EmbeddedResource Include="..\OpenRom.Gui\Assets\themes\*.json" Link="Assets\themes\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\OpenRom.Gui\Assets\l10n\*.json" Link="Assets\l10n\%(Filename)%(Extension)" />
+    <None Include="..\..\VERSION" Link="VERSION" CopyToOutputDirectory="PreserveNewest" />
+    <!-- chdman is the only external tool the Lite version uses -->
+    <Content Include="..\..\assets\windows\chdman.exe"
+             Condition="Exists('..\..\assets\windows\chdman.exe')"
+             Link="assets\windows\chdman.exe"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest"
+             ExcludeFromSingleFile="true" />
+  </ItemGroup>
+
+</Project>

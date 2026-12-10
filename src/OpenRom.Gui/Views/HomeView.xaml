@@ -1,0 +1,183 @@
+<UserControl x:Class="OpenRom.Gui.Views.HomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:OpenRom.Gui.Services"
+             AllowDrop="True"
+             Background="Transparent"
+             DragEnter="OnDragEnter"
+             DragOver="OnDragOver"
+             DragLeave="OnDragLeave"
+             Drop="OnDrop">
+    <UserControl.Resources>
+        <!-- ROM card -->
+        <DataTemplate x:Key="RomCard">
+            <Border x:Name="card"
+                    Margin="16,8"
+                    Background="{Binding CardBrush}"
+                    BorderBrush="{DynamicResource Surface}"
+                    BorderThickness="1.5"
+                    CornerRadius="{DynamicResource Radius}"
+                    AllowDrop="True"
+                    MouseLeftButtonUp="OnCardClick"
+                    MouseMove="OnCardMouseMove"
+                    Drop="OnCardDrop">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="10" ShadowDepth="4" Direction="270" Opacity="0.3" />
+                </Border.Effect>
+                <StackPanel l:Ui.RoundClip="True">
+                    <Grid Margin="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="40" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Platform badge -->
+                        <Border Background="#66000000" CornerRadius="6" Padding="10,6" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icon}" Text="&#xE7FC;" Foreground="{DynamicResource Text}" Margin="0,0,6,0" />
+                                <TextBlock Text="{Binding Platform}" Foreground="{DynamicResource Text}" FontWeight="Bold" FontSize="12" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Title & status -->
+                        <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding FileName}" Foreground="{DynamicResource Text}" FontWeight="Bold" FontSize="15" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{Binding StatusText}" Foreground="{Binding StatusBrush}" FontSize="13" Margin="0,4,0,0" />
+                            <TextBlock Text="{Binding RaText}"
+                                       Foreground="{Binding RaBrush}"
+                                       Visibility="{Binding RaVisibility}"
+                                       FontSize="11"
+                                       Margin="0,4,0,0"
+                                       TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+
+                        <!-- Format badge & size -->
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                            <Border Background="{Binding BadgeBrush}" CornerRadius="12" Padding="10,4" HorizontalAlignment="Right">
+                                <TextBlock Text="{Binding BadgeText}" Foreground="White" FontWeight="Bold" FontSize="11" />
+                            </Border>
+                            <TextBlock Text="{Binding SizeStr}" Foreground="{DynamicResource Text2}" FontSize="12" Margin="0,6,0,0" HorizontalAlignment="Right" />
+                            <TextBlock Text="{Binding EstimateText}"
+                                       Visibility="{Binding EstimateVisibility}"
+                                       Foreground="{DynamicResource Text2}"
+                                       FontSize="11"
+                                       FontStyle="Italic"
+                                       Margin="0,2,0,0"
+                                       HorizontalAlignment="Right" />
+                        </StackPanel>
+
+                        <!-- Delete button on hover -->
+                        <Button x:Name="delete"
+                                Grid.Column="3"
+                                Style="{StaticResource IconButton}"
+                                Content="&#xE711;"
+                                Foreground="#B3FFFFFF"
+                                HorizontalAlignment="Right"
+                                Visibility="Hidden"
+                                ToolTip="{l:T removeFile}"
+                                Click="OnDeleteClick" />
+                    </Grid>
+
+                    <!-- Slim progress bar at the bottom edge, or error strip -->
+                    <ProgressBar Value="{Binding Progress, Mode=OneWay}"
+                                 Maximum="100"
+                                 Visibility="{Binding IsConverting, Converter={StaticResource BoolToVis}}" />
+                    <Border Background="#33F44336" Padding="0,4" Visibility="{Binding IsFailed, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE783;" Foreground="{StaticResource Danger}" HorizontalAlignment="Center" />
+                    </Border>
+                </StackPanel>
+            </Border>
+            <DataTemplate.Triggers>
+                <Trigger SourceName="card" Property="IsMouseOver" Value="True">
+                    <Setter TargetName="card" Property="BorderBrush" Value="{DynamicResource Accent}" />
+                    <Setter TargetName="delete" Property="Visibility" Value="Visible" />
+                </Trigger>
+                <DataTrigger Binding="{Binding IsFailed}" Value="True">
+                    <Setter TargetName="card" Property="BorderBrush" Value="#F44336" />
+                    <Setter TargetName="card" Property="Cursor" Value="Hand" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Button Style="{StaticResource TextButton}"
+                    HorizontalAlignment="Right"
+                    Margin="16,4"
+                    Visibility="{Binding HasCompleted, Converter={StaticResource BoolToVis}}"
+                    Click="OnClearCompletedClick">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xEA99;" Margin="0,0,8,0" />
+                    <TextBlock Text="Clear completed" />
+                </StackPanel>
+            </Button>
+
+            <!-- Empty state -->
+            <StackPanel Grid.Row="1"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        Visibility="{Binding HasJobs, Converter={StaticResource BoolToVis}, ConverterParameter=invert}">
+                <TextBlock Style="{StaticResource Icon}" Text="&#xE8B7;" FontSize="64" Foreground="{DynamicResource Text2}" HorizontalAlignment="Center" />
+                <TextBlock x:Name="EmptyHint" FontSize="16" Foreground="{DynamicResource Text2}" Margin="0,16,0,0" TextAlignment="Center" />
+            </StackPanel>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,8">
+                <ItemsControl ItemsSource="{Binding Jobs}" ItemTemplate="{StaticResource RomCard}" />
+            </ScrollViewer>
+
+            <!-- Terminal panel -->
+            <Border Grid.Row="2"
+                    Height="220"
+                    Background="{DynamicResource TermBg}"
+                    BorderBrush="{DynamicResource AccentLine}"
+                    BorderThickness="0,1.5,0,0"
+                    Visibility="{Binding ShowTerminal, Converter={StaticResource BoolToVis}}">
+                <DockPanel>
+                    <Border DockPanel.Dock="Top" Background="#4D000000" Padding="16,4,8,4">
+                        <DockPanel LastChildFill="False">
+                            <TextBlock DockPanel.Dock="Left" Style="{StaticResource Icon}" Text="&#xE756;" Foreground="{DynamicResource TermText}" />
+                            <TextBlock DockPanel.Dock="Left" Text="Execution Logs" FontWeight="Bold" Margin="8,0,0,0" VerticalAlignment="Center" />
+                            <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE70D;" ToolTip="{l:T closeButton}" Click="OnCloseTerminalClick" />
+                            <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE74D;" ToolTip="{l:T clearQueue}" Click="OnClearLogsClick" />
+                        </DockPanel>
+                    </Border>
+                    <TextBox x:Name="LogBox"
+                             IsReadOnly="True"
+                             Background="Transparent"
+                             BorderBrush="Transparent"
+                             Foreground="{DynamicResource TermText}"
+                             FontFamily="{StaticResource MonoFont}"
+                             FontSize="12"
+                             Padding="12,8"
+                             VerticalContentAlignment="Stretch"
+                             VerticalScrollBarVisibility="Auto"
+                             HorizontalScrollBarVisibility="Auto" />
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <!-- Shown while files are dragged over the window -->
+        <Border x:Name="DropOverlay" Background="#D9000000" Visibility="Collapsed" IsHitTestVisible="False">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Path Data="{StaticResource Hexagon}"
+                      Stroke="{DynamicResource Accent}"
+                      StrokeThickness="1.6"
+                      StrokeLineJoin="Round"
+                      Width="96"
+                      Height="96"
+                      Stretch="Uniform" />
+                <TextBlock Text="{l:T dropZoneHint}" FontSize="24" FontWeight="Bold" Margin="0,20,0,0" HorizontalAlignment="Center" />
+                <TextBlock Text="{l:T dropZoneSubHint}" FontSize="14" Foreground="{DynamicResource Text2}" Margin="0,10,0,0" HorizontalAlignment="Center" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

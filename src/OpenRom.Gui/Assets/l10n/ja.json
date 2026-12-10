@@ -1,0 +1,228 @@
+{
+  "@@locale": "ja",
+  "appTitle": "OpenROM",
+  "appSubtitle": "ユニバーサルROM変換スイート",
+  "convertButton": "変換",
+  "convertButtonWithCount": "変換 ({count}個のファイル)",
+  "@convertButtonWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dropZoneHint": "ここにROMファイルをドラッグ＆ドロップ",
+  "dropZoneSubHint": "またはクリックして参照",
+  "settingsTitle": "変換設定",
+  "outputFormat": "出力形式",
+  "compressionLevel": "圧縮レベル",
+  "compressionNormal": "標準",
+  "compressionHigh": "高圧縮",
+  "compressionMax": "最大",
+  "postProcessing": "後処理",
+  "verifyAfterConversion": "変換後に検証する",
+  "outputDestination": "出力先",
+  "browse": "参照",
+  "statusWaiting": "待機中...",
+  "statusConverting": "変換中...",
+  "statusDone": "完了",
+  "statusFailed": "失敗",
+  "aboutTitle": "OpenROM について",
+  "settingsScreen": "設定",
+  "aboutScreen": "情報",
+  "themeScreen": "テーマ",
+  "errorCoreNotFound": "openrom-core が見つかりません。完全なZIPファイルを再ダウンロードしてください。",
+  "errorUnsupportedFormat": "このファイル形式はサポートされていません。",
+  "errorDiskSpace": "変換に必要なディスク容量が不足しています。",
+  "errorToolFailed": "変換ツール (chdman/maxcso) が予期せず終了しました。",
+  "errorConversionFailed": "変換に失敗しました。ROMファイルが破損している可能性があります。",
+  "errorFileNotFound": "入力ファイルが移動または削除されました。",
+  "errorOutputDirNotFound": "選択された出力フォルダが存在しません。",
+  "errorPermissionDenied": "出力フォルダへの書き込み権限がありません。",
+  "errorCorruptedFile": "ファイルが破損しているか0バイトです。",
+  "errorUnknown": "予期しないエラーが発生しました。",
+  "errorDetailsLabel": "詳細",
+  "retryButton": "再試行",
+  "closeButton": "閉じる",
+  "reportBugButton": "バグを報告",
+  "clearQueue": "キューをクリア",
+  "removeFile": "削除",
+  "openOutputFolder": "出力フォルダを開く",
+  "patcherTitle": "ROMパッチャー",
+  "patcherRomFile": "ROMファイル",
+  "patcherPatchFile": "パッチファイル",
+  "patcherOutputFile": "出力ファイル",
+  "patcherSameFolder": "ROMと同じフォルダ",
+  "patcherIgnoreChecksum": "チェックサムエラーを無視",
+  "patcherApplyButton": "パッチを適用",
+  "patcherSuccess": "パッチの適用に成功しました！",
+  "patcherFormat": "フォーマット",
+  "patcherChecksumPassed": "合格",
+  "patcherChecksumSkipped": "スキップ",
+  "patcherDropHint": "ここにROMとパッチファイルをドロップ",
+  "toolsTitle": "ツール",
+  "compressorTitle": "ROM 圧縮ツール",
+  "compressorAddFiles": "ファイルを追加",
+  "compressorAddFolder": "フォルダを追加",
+  "compressorOutputFormat": "出力フォーマット",
+  "compressorLevel": "圧縮レベル",
+  "compressorLevelFast": "高速",
+  "compressorLevelNormal": "標準",
+  "compressorLevelUltra": "最高",
+  "compressorDeleteSource": "完了後に元ファイルを削除",
+  "compressorSameFolder": "元ファイルと同じフォルダ",
+  "compressorButton": "圧縮 ({count} 個のファイル)",
+  "@compressorButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compressorSkipped": "スキップ (圧縮済み)",
+  "m3uTitle": "M3U プレイリスト生成",
+  "m3uDropHint": "ディスクファイルをここにドロップ",
+  "m3uOutputLabel": "出力フォルダ",
+  "m3uButton": "M3U を生成",
+  "m3uSuccess": "作成完了: {filename}",
+  "@m3uSuccess": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "cueGeneratorTitle": "CUE 生成",
+  "cueGeneratorBinFile": "BIN ファイル",
+  "cueGeneratorDetectedMode": "検出されたモード",
+  "cueGeneratorButton": "CUE を生成",
+  "cueGeneratorSuccess": "作成完了: {filename}",
+  "@cueGeneratorSuccess": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "binMergerTitle": "BIN 結合",
+  "binMergerCueFile": "CUE ファイル (マルチトラック)",
+  "binMergerDetected": "検出: {count} 個の BIN ファイル",
+  "@binMergerDetected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "binMergerButton": "BIN を結合",
+  "binMergerSuccess": "結合完了: {filename}",
+  "@binMergerSuccess": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "headerRemoverTitle": "ヘッダー削除",
+  "headerRemoverSystem": "システム",
+  "headerRemoverFound": "ヘッダー検出",
+  "headerRemoverNotFound": "ヘッダーなし",
+  "headerRemoverConfidence": "信頼度",
+  "headerRemoverBackup": "バックアップを保持 (.bak)",
+  "headerRemoverButton": "ヘッダーを削除",
+  "headerRemoverSuccess": "クリーン ROM: {filename}",
+  "@headerRemoverSuccess": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "headerRemoverNoHeader": "コピアヘッダーは検出されませんでした。",
+  "dreamcastTitle": "ドリームキャスト",
+  "dreamcastDcpTab": "DCP適用",
+  "dreamcastIpbinTab": "IP.BINエディター",
+  "dreamcastGdiTab": "GDI情報",
+  "dreamcastDiscDir": "ディスクディレクトリ",
+  "dreamcastDcpFile": "DCPパッチファイル",
+  "dreamcastOutputDir": "出力ディレクトリ",
+  "dreamcastApplyButton": "DCPパッチを適用",
+  "dreamcastApplySuccess": "DCPパッチが正常に適用されました！",
+  "dreamcastIpbinFile": "IP.BINまたはGDIファイル",
+  "dreamcastIpbinLoad": "読み込み",
+  "dreamcastIpbinSave": "変更を保存",
+  "dreamcastIpbinTitle": "ゲームタイトル",
+  "dreamcastIpbinProductNumber": "製品番号",
+  "dreamcastIpbinVersion": "バージョン",
+  "dreamcastIpbinDate": "発売日",
+  "dreamcastIpbinRegion": "リージョン",
+  "dreamcastIpbinRegionJapan": "日本",
+  "dreamcastIpbinRegionUSA": "北米",
+  "dreamcastIpbinRegionEurope": "欧州",
+  "dreamcastIpbinRegionFree": "リージョンフリー",
+  "dreamcastIpbinVga": "VGAを有効化",
+  "dreamcastIpbinSaveSuccess": "IP.BINが正常に保存されました！",
+  "dreamcastGdiFile": "GDIファイル",
+  "dreamcastGdiLoad": "GDI読み込み",
+  "dreamcastGdiTracks": "トラック",
+  "dreamcastGdiTrackNum": "トラック",
+  "dreamcastGdiTrackLba": "LBA",
+  "dreamcastGdiTrackType": "タイプ",
+  "dreamcastGdiTrackSize": "セクターサイズ",
+  "dreamcastGdiTrackFile": "ファイル",
+  "dreamcastGdiAudio": "オーディオ",
+  "dreamcastGdiData": "データ",
+  "dreamcastSameFolder": "ソースと同じフォルダー",
+  "dreamcastBrowse": "参照",
+  "onlineFeaturesSection": "オンライン機能",
+  "onlineFeaturesSub": "すべての機能はオプトインです。同意なしにデータが収集されることはありません。",
+  "autoUpdateTitle": "自動的に更新を確認する",
+  "autoUpdateSub": "起動時にGitHubで新しいバージョンを確認します",
+  "autoUpdateCheckNow": "今すぐ確認",
+  "autoUpdateUpToDate": "最新バージョンです ({version})",
+  "@autoUpdateUpToDate": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "autoUpdateAvailable": "利用可能なアップデート: v{version}",
+  "@autoUpdateAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "autoUpdateDownload": "ダウンロード",
+  "raSection": "RetroAchievements",
+  "raEnabledTitle": "RetroAchievements ハッシュチェックを有効化",
+  "raEnabledSub": "読み込む前にROMがサポートされているか確認します",
+  "raUsername": "ユーザー名",
+  "raApiKey": "APIキー",
+  "raApiKeyHint": "retroachievements.org/settings でキーを取得",
+  "raHashChecking": "ハッシュをチェック中...",
+  "raHashFound": "✅ サポート済み — {title} ({count} 実績)",
+  "@raHashFound": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "raHashNotFound": "⚠️ RetroAchievements で見つかりません",
+  "raHashError": "エラー: {msg}",
+  "@raHashError": {
+    "placeholders": {
+      "msg": {
+        "type": "String"
+      }
+    }
+  },
+  "raViewGame": "RAで表示",
+  "raSaveCredentials": "保存"
+}

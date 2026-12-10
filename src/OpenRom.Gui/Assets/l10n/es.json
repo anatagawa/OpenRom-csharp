@@ -1,0 +1,228 @@
+{
+  "@@locale": "es",
+  "appTitle": "OpenROM",
+  "appSubtitle": "Suite Universal de Conversión de ROMs",
+  "convertButton": "Convertir",
+  "convertButtonWithCount": "Convertir ({count} Archivos)",
+  "@convertButtonWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dropZoneHint": "Arrastra y suelta archivos ROM aquí",
+  "dropZoneSubHint": "o haz clic para explorar",
+  "settingsTitle": "Configuración de Conversión",
+  "outputFormat": "Formato de Salida",
+  "compressionLevel": "Nivel de Compresión",
+  "compressionNormal": "Normal",
+  "compressionHigh": "Alta",
+  "compressionMax": "Máxima",
+  "postProcessing": "Post-Procesamiento",
+  "verifyAfterConversion": "Verificar después de convertir",
+  "outputDestination": "Destino de Salida",
+  "browse": "Examinar",
+  "statusWaiting": "Esperando...",
+  "statusConverting": "Convirtiendo...",
+  "statusDone": "Hecho",
+  "statusFailed": "Fallido",
+  "aboutTitle": "Acerca de OpenROM",
+  "settingsScreen": "Ajustes",
+  "aboutScreen": "Acerca de",
+  "themeScreen": "Temas",
+  "errorCoreNotFound": "No se encontró openrom-core. Por favor, vuelve a descargar el ZIP completo.",
+  "errorUnsupportedFormat": "Este formato de archivo no es compatible.",
+  "errorDiskSpace": "No hay suficiente espacio en disco para esta conversión.",
+  "errorToolFailed": "La herramienta de conversión (chdman/maxcso) falló inesperadamente.",
+  "errorConversionFailed": "La conversión falló. El archivo ROM podría estar dañado.",
+  "errorFileNotFound": "El archivo de entrada fue movido o eliminado.",
+  "errorOutputDirNotFound": "La carpeta de salida seleccionada ya no existe.",
+  "errorPermissionDenied": "OpenROM no puede escribir en la carpeta de salida.",
+  "errorCorruptedFile": "El archivo parece estar dañado o tiene 0 bytes.",
+  "errorUnknown": "Ocurrió un error inesperado.",
+  "errorDetailsLabel": "Detalles",
+  "retryButton": "Reintentar",
+  "closeButton": "Cerrar",
+  "reportBugButton": "Reportar Error",
+  "clearQueue": "Limpiar Cola",
+  "removeFile": "Eliminar",
+  "openOutputFolder": "Abrir Carpeta de Salida",
+  "patcherTitle": "Parcheador de ROM",
+  "patcherRomFile": "Archivo ROM",
+  "patcherPatchFile": "Archivo de Parche",
+  "patcherOutputFile": "Archivo de Salida",
+  "patcherSameFolder": "Misma carpeta que el ROM",
+  "patcherIgnoreChecksum": "Ignorar errores de suma de comprobación",
+  "patcherApplyButton": "Aplicar Parche",
+  "patcherSuccess": "¡Parcheado con éxito!",
+  "patcherFormat": "Formato",
+  "patcherChecksumPassed": "aprobado",
+  "patcherChecksumSkipped": "omitido",
+  "patcherDropHint": "Arrastra y suelta los archivos ROM y parche aquí",
+  "toolsTitle": "Herramientas",
+  "compressorTitle": "Compresor de ROM",
+  "compressorAddFiles": "Añadir archivos",
+  "compressorAddFolder": "Añadir carpeta",
+  "compressorOutputFormat": "Formato de salida",
+  "compressorLevel": "Nivel de compresión",
+  "compressorLevelFast": "Rápido",
+  "compressorLevelNormal": "Normal",
+  "compressorLevelUltra": "Ultra",
+  "compressorDeleteSource": "Eliminar origen al finalizar",
+  "compressorSameFolder": "Misma carpeta que el origen",
+  "compressorButton": "Comprimir ({count} archivos)",
+  "@compressorButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compressorSkipped": "Omitido (ya comprimido)",
+  "m3uTitle": "Generador de M3U",
+  "m3uDropHint": "Arrastre archivos de disco aquí",
+  "m3uOutputLabel": "Carpeta de salida",
+  "m3uButton": "Generar M3U",
+  "m3uSuccess": "Creado: {filename}",
+  "@m3uSuccess": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "cueGeneratorTitle": "Generador de CUE",
+  "cueGeneratorBinFile": "Archivo BIN",
+  "cueGeneratorDetectedMode": "Modo detectado",
+  "cueGeneratorButton": "Generar CUE",
+  "cueGeneratorSuccess": "Creado: {filename}",
+  "@cueGeneratorSuccess": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "binMergerTitle": "Unificador de BIN",
+  "binMergerCueFile": "Archivo CUE (multipista)",
+  "binMergerDetected": "Detectados: {count} archivos BIN",
+  "@binMergerDetected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "binMergerButton": "Unir BINs",
+  "binMergerSuccess": "Unido: {filename}",
+  "@binMergerSuccess": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "headerRemoverTitle": "Eliminador de Cabecera",
+  "headerRemoverSystem": "Sistema",
+  "headerRemoverFound": "Cabecera encontrada",
+  "headerRemoverNotFound": "Sin cabecera",
+  "headerRemoverConfidence": "Confianza",
+  "headerRemoverBackup": "Guardar copia de seguridad (.bak)",
+  "headerRemoverButton": "Eliminar Cabecera",
+  "headerRemoverSuccess": "ROM limpio: {filename}",
+  "@headerRemoverSuccess": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "headerRemoverNoHeader": "No se detectó cabecera de copiador.",
+  "dreamcastTitle": "Dreamcast",
+  "dreamcastDcpTab": "Aplicar DCP",
+  "dreamcastIpbinTab": "Editor IP.BIN",
+  "dreamcastGdiTab": "Información GDI",
+  "dreamcastDiscDir": "Directorio del disco",
+  "dreamcastDcpFile": "Archivo de parche DCP",
+  "dreamcastOutputDir": "Directorio de salida",
+  "dreamcastApplyButton": "Aplicar parche DCP",
+  "dreamcastApplySuccess": "¡Parche DCP aplicado con éxito!",
+  "dreamcastIpbinFile": "Archivo IP.BIN o GDI",
+  "dreamcastIpbinLoad": "Cargar",
+  "dreamcastIpbinSave": "Guardar cambios",
+  "dreamcastIpbinTitle": "Título del juego",
+  "dreamcastIpbinProductNumber": "Número de producto",
+  "dreamcastIpbinVersion": "Versión",
+  "dreamcastIpbinDate": "Fecha de lanzamiento",
+  "dreamcastIpbinRegion": "Región",
+  "dreamcastIpbinRegionJapan": "Japón",
+  "dreamcastIpbinRegionUSA": "EE. UU.",
+  "dreamcastIpbinRegionEurope": "Europa",
+  "dreamcastIpbinRegionFree": "Región libre",
+  "dreamcastIpbinVga": "Habilitar VGA",
+  "dreamcastIpbinSaveSuccess": "¡IP.BIN guardado con éxito!",
+  "dreamcastGdiFile": "Archivo GDI",
+  "dreamcastGdiLoad": "Cargar GDI",
+  "dreamcastGdiTracks": "Pistas",
+  "dreamcastGdiTrackNum": "Pista",
+  "dreamcastGdiTrackLba": "LBA",
+  "dreamcastGdiTrackType": "Tipo",
+  "dreamcastGdiTrackSize": "Tamaño de sector",
+  "dreamcastGdiTrackFile": "Archivo",
+  "dreamcastGdiAudio": "Audio",
+  "dreamcastGdiData": "Datos",
+  "dreamcastSameFolder": "Misma carpeta que el origen",
+  "dreamcastBrowse": "Examinar",
+  "onlineFeaturesSection": "Funciones en línea",
+  "onlineFeaturesSub": "Todas las funciones son optativas. No se recopilan datos sin su consentimiento.",
+  "autoUpdateTitle": "Buscar actualizaciones automáticamente",
+  "autoUpdateSub": "Comprueba GitHub al iniciar si hay una versión más reciente",
+  "autoUpdateCheckNow": "Buscar ahora",
+  "autoUpdateUpToDate": "Está actualizado ({version})",
+  "@autoUpdateUpToDate": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "autoUpdateAvailable": "Actualización disponible: v{version}",
+  "@autoUpdateAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "autoUpdateDownload": "Descargar",
+  "raSection": "RetroAchievements",
+  "raEnabledTitle": "Habilitar comprobación de hash de RetroAchievements",
+  "raEnabledSub": "Comprueba si su ROM es compatible antes de cargar",
+  "raUsername": "Nombre de usuario",
+  "raApiKey": "Clave API",
+  "raApiKeyHint": "Obtenga su clave en retroachievements.org/settings",
+  "raHashChecking": "Comprobando hash...",
+  "raHashFound": "✅ Compatible — {title} ({count} logros)",
+  "@raHashFound": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "raHashNotFound": "⚠️ No encontrado en RetroAchievements",
+  "raHashError": "Error: {msg}",
+  "@raHashError": {
+    "placeholders": {
+      "msg": {
+        "type": "String"
+      }
+    }
+  },
+  "raViewGame": "Ver en RA",
+  "raSaveCredentials": "Guardar"
+}

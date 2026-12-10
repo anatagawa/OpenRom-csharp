@@ -1,0 +1,133 @@
+<Window x:Class="OpenRom.Gui.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:OpenRom.Gui.Services"
+        xmlns:v="clr-namespace:OpenRom.Gui.Views"
+        Title="OpenROM — Universal ROM Compression Suite"
+        Width="1100"
+        Height="720"
+        MinWidth="800"
+        MinHeight="500"
+        WindowStartupLocation="CenterScreen"
+        Icon="/Assets/icon.ico"
+        Background="{DynamicResource Bg}"
+        Foreground="{DynamicResource Text}"
+        FontFamily="{DynamicResource AppFont}"
+        FontSize="13"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Ideal">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="64" />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar -->
+        <Border Background="{DynamicResource SidebarBg}">
+            <DockPanel LastChildFill="True">
+                <Grid DockPanel.Dock="Top" Width="44" Height="44" Margin="0,20,0,30">
+                    <Ellipse Fill="{DynamicResource AccentSoft}" />
+                    <Path Data="{StaticResource Hexagon}"
+                          Fill="{DynamicResource Accent}"
+                          Width="26"
+                          Height="26"
+                          Stretch="Uniform" />
+                </Grid>
+                <StackPanel x:Name="Nav">
+                    <RadioButton Style="{StaticResource NavItem}" Tag="0" Content="&#xE8FD;" ToolTip="{l:T appTitle}" IsChecked="True" Checked="OnNavChecked" />
+                    <RadioButton Style="{StaticResource NavItem}" Tag="1" Content="&#xE90F;" ToolTip="{l:T patcherTitle}" Checked="OnNavChecked" />
+                    <RadioButton Style="{StaticResource NavItem}" Tag="2" Content="&#xEC7A;" ToolTip="{l:T toolsTitle}" Checked="OnNavChecked" />
+                    <RadioButton Style="{StaticResource NavItem}" Tag="3" Content="&#xE7FC;" ToolTip="{l:T dreamcastTitle}" Checked="OnNavChecked" />
+                    <RadioButton Style="{StaticResource NavItem}" Tag="4" Content="&#xE713;" ToolTip="{l:T settingsScreen}" Checked="OnNavChecked" />
+                    <RadioButton Style="{StaticResource NavItem}" Tag="5" Content="&#xE946;" ToolTip="{l:T aboutScreen}" Checked="OnNavChecked" />
+                    <RadioButton Style="{StaticResource NavItem}" Tag="6" Content="&#xE790;" ToolTip="{l:T themeScreen}" Checked="OnNavChecked" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60" />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+
+            <!-- Top bar -->
+            <Border Background="{DynamicResource Surface}" Padding="20,0">
+                <DockPanel LastChildFill="False">
+                    <Path DockPanel.Dock="Left"
+                          Data="{StaticResource Hexagon}"
+                          Stroke="{DynamicResource Accent}"
+                          StrokeThickness="2"
+                          StrokeLineJoin="Round"
+                          Width="26"
+                          Height="26"
+                          Stretch="Uniform"
+                          VerticalAlignment="Center" />
+                    <TextBlock DockPanel.Dock="Left"
+                               Text="{l:T appTitle}"
+                               Margin="10,0,0,0"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               VerticalAlignment="Center" />
+
+                    <Button x:Name="ConvertButton"
+                            DockPanel.Dock="Right"
+                            Style="{StaticResource AccentButton}"
+                            Padding="20,10"
+                            VerticalAlignment="Center"
+                            FontWeight="Bold"
+                            Content="{Binding ConvertText}"
+                            IsEnabled="{Binding CanConvert}"
+                            Click="OnConvertClick">
+                        <Button.Effect>
+                            <DropShadowEffect Color="{DynamicResource AccentColor}"
+                                              BlurRadius="16"
+                                              ShadowDepth="2"
+                                              Direction="270"
+                                              Opacity="0.55" />
+                        </Button.Effect>
+                    </Button>
+                    <Button DockPanel.Dock="Right"
+                            Style="{StaticResource OutlineButton}"
+                            Padding="16,10"
+                            Margin="0,0,12,0"
+                            VerticalAlignment="Center"
+                            Click="OnBrowseClick">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xECC8;" Margin="0,0,8,0" />
+                            <TextBlock Text="{l:T browse}" />
+                        </StackPanel>
+                    </Button>
+                </DockPanel>
+            </Border>
+
+            <!-- Screens: all alive, one visible (state survives navigation) -->
+            <Grid x:Name="Pages" Grid.Row="1">
+                <v:HomeView x:Name="Home" />
+                <v:PatcherView Visibility="Collapsed" />
+                <v:ToolsView Visibility="Collapsed" />
+                <v:DreamcastView Visibility="Collapsed" />
+                <v:SettingsView Visibility="Collapsed" />
+                <v:AboutView Visibility="Collapsed" />
+                <v:ThemeEditorView Visibility="Collapsed" />
+            </Grid>
+
+            <!-- Snackbar -->
+            <Border x:Name="Snackbar"
+                    Grid.Row="1"
+                    Visibility="Collapsed"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    Margin="24"
+                    Padding="18,12"
+                    MaxWidth="640"
+                    Background="#F0323232"
+                    CornerRadius="6">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="16" ShadowDepth="3" Direction="270" Opacity="0.5" />
+                </Border.Effect>
+                <TextBlock x:Name="SnackbarText" Foreground="White" TextWrapping="Wrap" />
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

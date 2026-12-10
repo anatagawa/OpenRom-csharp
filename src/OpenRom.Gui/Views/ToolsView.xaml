@@ -1,0 +1,411 @@
+<UserControl x:Class="OpenRom.Gui.Views.ToolsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:OpenRom.Gui.Services">
+    <UserControl.Resources>
+        <Style x:Key="TabTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Margin" Value="0,0,0,16" />
+        </Style>
+        <Style x:Key="TabIcon" TargetType="TextBlock" BasedOn="{StaticResource Icon}">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+        <Style x:Key="BtnIcon" TargetType="TextBlock" BasedOn="{StaticResource Icon}">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+        </Style>
+        <Style x:Key="Success" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource Ok}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,16,0,0" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="Row" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource CardBg}" />
+            <Setter Property="CornerRadius" Value="{DynamicResource RadiusSmall}" />
+            <Setter Property="Padding" Value="12,8" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+    </UserControl.Resources>
+
+    <DockPanel>
+        <!-- Tab bar -->
+        <Border DockPanel.Dock="Top" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,1">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                <StackPanel x:Name="Tabs" Orientation="Horizontal">
+                    <RadioButton Style="{StaticResource Tab}" Tag="0" IsChecked="True" Checked="OnTabChecked">
+                        <StackPanel><TextBlock Style="{StaticResource TabIcon}" Text="&#xE7B8;" /><TextBlock Text="{l:T compressorTitle}" /></StackPanel>
+                    </RadioButton>
+                    <RadioButton Style="{StaticResource Tab}" Tag="1" Checked="OnTabChecked">
+                        <StackPanel><TextBlock Style="{StaticResource TabIcon}" Text="&#xE8FD;" /><TextBlock Text="{l:T m3uTitle}" /></StackPanel>
+                    </RadioButton>
+                    <RadioButton Style="{StaticResource Tab}" Tag="2" Checked="OnTabChecked">
+                        <StackPanel><TextBlock Style="{StaticResource TabIcon}" Text="&#xE8A5;" /><TextBlock Text="{l:T cueGeneratorTitle}" /></StackPanel>
+                    </RadioButton>
+                    <RadioButton Style="{StaticResource Tab}" Tag="3" Checked="OnTabChecked">
+                        <StackPanel><TextBlock Style="{StaticResource TabIcon}" Text="&#xE71B;" /><TextBlock Text="{l:T binMergerTitle}" /></StackPanel>
+                    </RadioButton>
+                    <RadioButton Style="{StaticResource Tab}" Tag="4" Checked="OnTabChecked">
+                        <StackPanel><TextBlock Style="{StaticResource TabIcon}" Text="&#xE8C6;" /><TextBlock Text="{l:T headerRemoverTitle}" /></StackPanel>
+                    </RadioButton>
+                    <RadioButton Style="{StaticResource Tab}" Tag="5" Checked="OnTabChecked">
+                        <StackPanel><TextBlock Style="{StaticResource TabIcon}" Text="&#xE70F;" /><TextBlock Text="CUE Editor" /></StackPanel>
+                    </RadioButton>
+                    <RadioButton Style="{StaticResource Tab}" Tag="6" Checked="OnTabChecked">
+                        <StackPanel><TextBlock Style="{StaticResource TabIcon}" Text="&#xE8AC;" /><TextBlock Text="ROM Renamer" /></StackPanel>
+                    </RadioButton>
+                    <RadioButton Style="{StaticResource Tab}" Tag="7" Checked="OnTabChecked">
+                        <StackPanel><TextBlock Style="{StaticResource TabIcon}" Text="&#xEA99;" /><TextBlock Text="1G1R Cleaner" /></StackPanel>
+                    </RadioButton>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <Grid x:Name="Panels">
+
+            <!-- 0 · ROM Compressor -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto" AllowDrop="True" Background="Transparent" Drop="OnCompressorDrop">
+                <StackPanel Margin="24">
+                    <TextBlock Style="{StaticResource TabTitle}" Text="{l:T compressorTitle}" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button Style="{StaticResource OutlineButton}" Click="OnCompressorAddFiles">
+                            <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource BtnIcon}" Text="&#xE710;" /><TextBlock Text="{l:T compressorAddFiles}" /></StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource OutlineButton}" Margin="12,0,0,0" Click="OnCompressorAddFolder">
+                            <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource BtnIcon}" Text="&#xE838;" /><TextBlock Text="{l:T compressorAddFolder}" /></StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="{l:T compressorOutputFormat}" Margin="0,20,0,8" />
+                    <WrapPanel x:Name="CompressorFormat">
+                        <RadioButton Style="{StaticResource Chip}" GroupName="cformat" Content="ZIP" Tag="ZIP" IsChecked="True" Click="OnCompressorFormatClick" />
+                        <RadioButton Style="{StaticResource Chip}" GroupName="cformat" Content="7Z" Tag="7Z" Click="OnCompressorFormatClick" />
+                        <RadioButton Style="{StaticResource Chip}" GroupName="cformat" Content="Extract" Tag="Extract" Click="OnCompressorFormatClick" />
+                    </WrapPanel>
+
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="{l:T compressorLevel}" Margin="0,12,0,8" />
+                    <WrapPanel x:Name="CompressorLevel">
+                        <RadioButton Style="{StaticResource Chip}" GroupName="clevel" Content="{l:T compressorLevelFast}" Tag="Fast" />
+                        <RadioButton Style="{StaticResource Chip}" GroupName="clevel" Content="{l:T compressorLevelNormal}" Tag="Normal" IsChecked="True" />
+                        <RadioButton Style="{StaticResource Chip}" GroupName="clevel" Content="{l:T compressorLevelUltra}" Tag="Ultra" />
+                    </WrapPanel>
+
+                    <CheckBox x:Name="CompressorDeleteSource" Content="{l:T compressorDeleteSource}" Margin="0,12,0,0" />
+                    <CheckBox x:Name="CompressorSameFolder" Content="{l:T compressorSameFolder}" Margin="0,12,0,0" IsChecked="True" Click="OnCompressorSameFolderClick" />
+                    <DockPanel x:Name="CompressorOutputRow" Margin="0,12,0,0" Visibility="Collapsed">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource OutlineButton}" Content="{l:T browse}" Margin="12,0,0,0" Click="OnCompressorPickOutput" />
+                        <TextBox x:Name="CompressorOutput" Style="{StaticResource PathBox}" />
+                    </DockPanel>
+
+                    <DockPanel Margin="0,20,0,8" LastChildFill="False">
+                        <TextBlock x:Name="CompressorQueueTitle" DockPanel.Dock="Left" Style="{StaticResource FieldLabel}" Margin="0" VerticalAlignment="Center" />
+                        <Button DockPanel.Dock="Right" Style="{StaticResource TextButton}" Content="{l:T clearQueue}" Click="OnCompressorClear" />
+                    </DockPanel>
+                    <Border x:Name="CompressorEmpty" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="{DynamicResource Radius}" Padding="24">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE7B8;" FontSize="36" Foreground="{DynamicResource Text2}" HorizontalAlignment="Center" />
+                            <TextBlock Style="{StaticResource Hint}" Text="{l:T dropZoneHint}" Margin="0,10,0,0" HorizontalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                    <ItemsControl x:Name="CompressorQueue">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Row}">
+                                    <DockPanel>
+                                        <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE711;" Click="OnCompressorRemove" />
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding FileName}" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding StatusText}" Foreground="{Binding StatusBrush}" FontSize="12" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" />
+                                            <ProgressBar Value="{Binding Progress, Mode=OneWay}" Maximum="100" Margin="0,6,0,0" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Button x:Name="CompressorStart" Style="{StaticResource AccentButton}" HorizontalAlignment="Left" Margin="0,16,0,0" Click="OnCompressorStart" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 1 · M3U Generator -->
+            <ScrollViewer Visibility="Collapsed" VerticalScrollBarVisibility="Auto" AllowDrop="True" Background="Transparent" Drop="OnM3uDrop">
+                <StackPanel Margin="24">
+                    <TextBlock Style="{StaticResource TabTitle}" Text="{l:T m3uTitle}" />
+                    <Button Style="{StaticResource OutlineButton}" HorizontalAlignment="Left" Click="OnM3uAddFiles">
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource BtnIcon}" Text="&#xE710;" /><TextBlock Text="{l:T compressorAddFiles}" /></StackPanel>
+                    </Button>
+                    <TextBlock x:Name="M3uHint" Style="{StaticResource Hint}" Margin="0,12,0,12" />
+
+                    <ItemsControl x:Name="M3uDiscs">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Row}">
+                                    <DockPanel>
+                                        <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE711;" Click="OnM3uRemove" />
+                                        <Border DockPanel.Dock="Left" Width="26" Height="26" CornerRadius="13" Background="{DynamicResource AccentSoft}" Margin="0,0,12,0">
+                                            <TextBlock Text="{Binding Number}" Foreground="{DynamicResource Accent}" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                        <TextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="{l:T m3uOutputLabel}" Margin="0,12,0,6" />
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource OutlineButton}" Content="{l:T browse}" Margin="12,0,0,0" Click="OnM3uPickOutput" />
+                        <TextBox x:Name="M3uOutput" Style="{StaticResource PathBox}" />
+                    </DockPanel>
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="M3U" Margin="0,12,0,6" />
+                    <TextBox x:Name="M3uFileName" />
+
+                    <Button x:Name="M3uGenerate" Style="{StaticResource AccentButton}" Content="{l:T m3uButton}" HorizontalAlignment="Left" Margin="0,20,0,0" IsEnabled="False" Click="OnM3uGenerate" />
+                    <TextBlock x:Name="M3uSuccess" Style="{StaticResource Success}" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 2 · CUE Generator -->
+            <ScrollViewer Visibility="Collapsed" VerticalScrollBarVisibility="Auto" AllowDrop="True" Background="Transparent" Drop="OnCueGenDrop">
+                <StackPanel Margin="24">
+                    <TextBlock Style="{StaticResource TabTitle}" Text="{l:T cueGeneratorTitle}" />
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="{l:T cueGeneratorBinFile}" />
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource OutlineButton}" Content="{l:T browse}" Margin="12,0,0,0" Click="OnCueGenPickBin" />
+                        <TextBox x:Name="CueGenBin" Style="{StaticResource PathBox}" />
+                    </DockPanel>
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="{l:T m3uOutputLabel}" Margin="0,12,0,6" />
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource OutlineButton}" Content="{l:T browse}" Margin="12,0,0,0" Click="OnCueGenPickOutput" />
+                        <TextBox x:Name="CueGenOutput" Style="{StaticResource PathBox}" />
+                    </DockPanel>
+                    <TextBlock x:Name="CueGenMode" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" Margin="0,16,0,0" />
+                    <Button x:Name="CueGenStart" Style="{StaticResource AccentButton}" Content="{l:T cueGeneratorButton}" HorizontalAlignment="Left" Margin="0,16,0,0" IsEnabled="False" Click="OnCueGenStart" />
+                    <TextBlock x:Name="CueGenSuccess" Style="{StaticResource Success}" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 3 · BIN Merger -->
+            <ScrollViewer Visibility="Collapsed" VerticalScrollBarVisibility="Auto" AllowDrop="True" Background="Transparent" Drop="OnMergerDrop">
+                <StackPanel Margin="24">
+                    <TextBlock Style="{StaticResource TabTitle}" Text="{l:T binMergerTitle}" />
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="{l:T binMergerCueFile}" />
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource OutlineButton}" Content="{l:T browse}" Margin="12,0,0,0" Click="OnMergerPickCue" />
+                        <TextBox x:Name="MergerCue" Style="{StaticResource PathBox}" />
+                    </DockPanel>
+                    <TextBlock x:Name="MergerDetected" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" Margin="0,16,0,8" />
+                    <ItemsControl x:Name="MergerBins">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Row}">
+                                    <TextBlock Text="{Binding}" FontFamily="{StaticResource MonoFont}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="{l:T m3uOutputLabel}" Margin="0,12,0,6" />
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource OutlineButton}" Content="{l:T browse}" Margin="12,0,0,0" Click="OnMergerPickOutput" />
+                        <TextBox x:Name="MergerOutput" Style="{StaticResource PathBox}" />
+                    </DockPanel>
+                    <ProgressBar x:Name="MergerProgress" Maximum="100" Height="6" Margin="0,20,0,0" Visibility="Collapsed" />
+                    <Button x:Name="MergerStart" Style="{StaticResource AccentButton}" Content="{l:T binMergerButton}" HorizontalAlignment="Left" Margin="0,16,0,0" IsEnabled="False" Click="OnMergerStart" />
+                    <TextBlock x:Name="MergerSuccess" Style="{StaticResource Success}" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 4 · Header Remover -->
+            <ScrollViewer Visibility="Collapsed" VerticalScrollBarVisibility="Auto" AllowDrop="True" Background="Transparent" Drop="OnHeaderDrop">
+                <StackPanel Margin="24">
+                    <TextBlock Style="{StaticResource TabTitle}" Text="{l:T headerRemoverTitle}" />
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="{l:T patcherRomFile}" />
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource OutlineButton}" Content="{l:T browse}" Margin="12,0,0,0" Click="OnHeaderPickRom" />
+                        <TextBox x:Name="HeaderRom" Style="{StaticResource PathBox}" />
+                    </DockPanel>
+                    <TextBlock Style="{StaticResource Hint}" Text="NES · SNES (.smc .sfc .fig .swc) · GB / GBC · GBA" FontSize="12" Margin="0,6,0,0" />
+
+                    <Border x:Name="HeaderInfoCard" Style="{StaticResource Card}" Margin="0,16,0,0" Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock x:Name="HeaderSystem" FontWeight="Bold" FontSize="15" />
+                            <TextBlock x:Name="HeaderFound" Margin="0,6,0,0" />
+                            <TextBlock x:Name="HeaderConfidence" Style="{StaticResource Hint}" Margin="0,6,0,0" />
+                        </StackPanel>
+                    </Border>
+                    <TextBlock x:Name="HeaderNone" Style="{StaticResource Hint}" Text="{l:T headerRemoverNoHeader}" Margin="0,16,0,0" Visibility="Collapsed" />
+
+                    <CheckBox x:Name="HeaderBackup" Content="{l:T headerRemoverBackup}" IsChecked="True" Margin="0,16,0,0" />
+                    <Button x:Name="HeaderStart" Style="{StaticResource AccentButton}" Content="{l:T headerRemoverButton}" HorizontalAlignment="Left" Margin="0,16,0,0" IsEnabled="False" Click="OnHeaderStart" />
+                    <TextBlock x:Name="HeaderSuccess" Style="{StaticResource Success}" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 5 · CUE Editor -->
+            <DockPanel Visibility="Collapsed" Margin="24" AllowDrop="True" Background="Transparent" Drop="OnCueEditDrop">
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12" LastChildFill="True">
+                    <Button DockPanel.Dock="Left" Style="{StaticResource OutlineButton}" Click="OnCueEditOpen">
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource BtnIcon}" Text="&#xE838;" /><TextBlock Text="Open .cue" /></StackPanel>
+                    </Button>
+                    <Button x:Name="CueEditSave" DockPanel.Dock="Left" Style="{StaticResource AccentButton}" Margin="12,0,0,0" IsEnabled="False" Click="OnCueEditSave">
+                        <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource BtnIcon}" Text="&#xE74E;" /><TextBlock Text="Save" /></StackPanel>
+                    </Button>
+                    <TextBlock x:Name="CueEditPath" Style="{StaticResource Hint}" Margin="16,0,0,0" VerticalAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                </DockPanel>
+                <Grid>
+                    <TextBox x:Name="CueEditText"
+                             AcceptsReturn="True"
+                             AcceptsTab="True"
+                             FontFamily="{StaticResource MonoFont}"
+                             FontSize="13"
+                             Padding="12"
+                             VerticalContentAlignment="Stretch"
+                             VerticalScrollBarVisibility="Auto"
+                             HorizontalScrollBarVisibility="Auto"
+                             TextChanged="OnCueEditChanged" />
+                    <TextBlock x:Name="CueEditPlaceholder" Style="{StaticResource Hint}" Text="Open a .cue file to edit..." Margin="14,13" IsHitTestVisible="False" />
+                </Grid>
+            </DockPanel>
+
+            <!-- 6 · ROM Renamer -->
+            <ScrollViewer Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="24">
+                    <DockPanel LastChildFill="False" Margin="0,0,0,12">
+                        <TextBlock DockPanel.Dock="Left" Style="{StaticResource TabTitle}" Margin="0" Text="DAT Library" VerticalAlignment="Center" />
+                        <Button DockPanel.Dock="Right" Style="{StaticResource OutlineButton}" Click="OnDatImport">
+                            <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource BtnIcon}" Text="&#xE710;" /><TextBlock Text="Import DAT" /></StackPanel>
+                        </Button>
+                    </DockPanel>
+                    <TextBlock x:Name="DatEmpty" Style="{StaticResource Hint}" Text="No DATs imported yet. Import a No-Intro or Redump DAT file." />
+                    <ItemsControl x:Name="DatList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Row}">
+                                    <DockPanel>
+                                        <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE74D;" Click="OnDatRemove" />
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Name}" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding Summary}" Style="{StaticResource Hint}" FontSize="12" Margin="0,2,0,0" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock Style="{StaticResource TabTitle}" Text="ROM Folder" Margin="0,24,0,12" />
+                    <DockPanel>
+                        <Button DockPanel.Dock="Left" Style="{StaticResource OutlineButton}" Click="OnRenamerPickFolder">
+                            <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource BtnIcon}" Text="&#xE838;" /><TextBlock Text="Select Folder" /></StackPanel>
+                        </Button>
+                        <TextBlock x:Name="RenamerFolder" Style="{StaticResource Hint}" Margin="16,0,0,0" VerticalAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                    </DockPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                        <Button x:Name="RenamerScan" Style="{StaticResource OutlineButton}" IsEnabled="False" Click="OnRenamerScan">
+                            <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource BtnIcon}" Text="&#xE721;" /><TextBlock Text="Scan" /></StackPanel>
+                        </Button>
+                        <CheckBox x:Name="RenamerDryRun" Content="Dry run" IsChecked="True" Margin="20,0" FontSize="13" Click="OnRenamerDryRunClick" />
+                        <Button x:Name="RenamerRename" Style="{StaticResource AccentButton}" IsEnabled="False" Click="OnRenamerRename">
+                            <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource BtnIcon}" Text="&#xE8AC;" /><TextBlock x:Name="RenamerRenameText" Text="Preview Rename" /></StackPanel>
+                        </Button>
+                    </StackPanel>
+                    <TextBlock x:Name="RenamerStatus" Foreground="{DynamicResource Accent}" Margin="0,12,0,0" TextWrapping="Wrap" />
+
+                    <TextBlock x:Name="RenamerSummary" FontWeight="Bold" Margin="0,16,0,8" Visibility="Collapsed" />
+                    <ItemsControl x:Name="RenamerResults">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Row}">
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Left" Style="{StaticResource Icon}" Text="{Binding Glyph}" Foreground="{Binding GlyphBrush}" Margin="0,0,12,0" />
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding File}" FontSize="13" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource Accent}" FontSize="12" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" Visibility="{Binding HasDetail, Converter={StaticResource BoolToVis}}" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 7 · 1G1R Cleaner -->
+            <ScrollViewer Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="24">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xEA99;" FontSize="26" Foreground="{DynamicResource Accent}" Margin="0,0,12,0" />
+                        <TextBlock Style="{StaticResource TabTitle}" Margin="0" Text="1G1R Collection Cleaner" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Hint}" Text="One Game, One ROM: keeps the best regional / revision dump of each title and moves the others to _duplicates/." Margin="0,0,0,20" />
+
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="ROM Collection Folder" />
+                    <DockPanel>
+                        <Button DockPanel.Dock="Left" Style="{StaticResource OutlineButton}" Click="OnCleanerPickFolder">
+                            <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource BtnIcon}" Text="&#xE838;" /><TextBlock Text="Select Folder" /></StackPanel>
+                        </Button>
+                        <TextBlock x:Name="CleanerFolder" Style="{StaticResource Hint}" Margin="16,0,0,0" VerticalAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                    </DockPanel>
+
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="Region Priority Order" Margin="0,20,0,8" />
+                    <ItemsControl x:Name="CleanerRegions" Width="360" HorizontalAlignment="Left">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Row}">
+                                    <DockPanel>
+                                        <Border DockPanel.Dock="Left" Width="26" Height="26" CornerRadius="13" Background="{DynamicResource AccentSoft}" Margin="0,0,12,0">
+                                            <TextBlock Text="{Binding Number}" Foreground="{DynamicResource Accent}" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                        <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE70D;" IsEnabled="{Binding CanMoveDown}" Tag="1" Click="OnCleanerMoveRegion" />
+                                        <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="&#xE70E;" IsEnabled="{Binding CanMoveUp}" Tag="-1" Click="OnCleanerMoveRegion" />
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                        <CheckBox x:Name="CleanerDryRun" Content="Dry Run / Preview" IsChecked="True" Margin="0,0,20,0" Click="OnCleanerDryRunClick" />
+                        <Button x:Name="CleanerStart" Style="{StaticResource AccentButton}" IsEnabled="False" Click="OnCleanerStart">
+                            <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource BtnIcon}" Text="&#xE71C;" /><TextBlock x:Name="CleanerStartText" Text="Preview Collection" /></StackPanel>
+                        </Button>
+                    </StackPanel>
+                    <TextBlock x:Name="CleanerStatus" Foreground="{DynamicResource Accent}" Margin="0,12,0,0" TextWrapping="Wrap" />
+
+                    <UniformGrid x:Name="CleanerStats" Columns="3" Margin="-6,16,-6,8" Visibility="Collapsed">
+                        <Border Style="{StaticResource Card}" Margin="6" Padding="16">
+                            <StackPanel><TextBlock x:Name="CleanerTotal" FontSize="24" FontWeight="Bold" /><TextBlock Style="{StaticResource Hint}" Text="Total Files" /></StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}" Margin="6" Padding="16">
+                            <StackPanel><TextBlock x:Name="CleanerKept" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Ok}" /><TextBlock Style="{StaticResource Hint}" Text="Kept ROMs" /></StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}" Margin="6" Padding="16">
+                            <StackPanel><TextBlock x:Name="CleanerMoved" FontSize="24" FontWeight="Bold" Foreground="Orange" /><TextBlock Style="{StaticResource Hint}" Text="Duplicates" /></StackPanel>
+                        </Border>
+                    </UniformGrid>
+                    <ItemsControl x:Name="CleanerResults">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Row}">
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Left" Style="{StaticResource Icon}" Text="{Binding Glyph}" Foreground="{Binding GlyphBrush}" Margin="0,0,12,0" />
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding File}" FontSize="13" FontWeight="{Binding Weight}" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding Detail}" Style="{StaticResource Hint}" FontSize="12" Margin="0,2,0,0" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
+</UserControl>

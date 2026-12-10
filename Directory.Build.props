@@ -1,0 +1,12 @@
+<Project>
+
+  <PropertyGroup>
+    <Version>3.9.0</Version>
+    <Authors>M5 Dev (original Dart/Flutter project), C# port contributors</Authors>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,217 @@
+<UserControl x:Class="OpenRom.Gui.Views.DreamcastView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:OpenRom.Gui.Services">
+    <UserControl.Resources>
+        <Style x:Key="TabIcon" TargetType="TextBlock" BasedOn="{StaticResource Icon}">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+        <Style x:Key="Label" TargetType="TextBlock" BasedOn="{StaticResource FieldLabel}">
+            <Setter Property="Foreground" Value="{DynamicResource Text}" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Margin" Value="0,16,0,8" />
+        </Style>
+        <Style x:Key="FolderButton" TargetType="Button" BasedOn="{StaticResource OutlineButton}">
+            <Setter Property="BorderBrush" Value="{DynamicResource Line}" />
+            <Setter Property="Padding" Value="12,9" />
+            <Setter Property="Margin" Value="8,0,0,0" />
+            <Setter Property="FontFamily" Value="{StaticResource IconFont}" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="Content" Value="&#xE838;" />
+            <Setter Property="ToolTip" Value="{l:T dreamcastBrowse}" />
+        </Style>
+        <Style x:Key="HeaderCell" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource Text2}" />
+        </Style>
+    </UserControl.Resources>
+
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,1">
+            <UniformGrid Rows="1">
+                <RadioButton Style="{StaticResource Tab}" Tag="0" IsChecked="True" Checked="OnTabChecked">
+                    <StackPanel><TextBlock Style="{StaticResource TabIcon}" Text="&#xE90F;" /><TextBlock Text="{l:T dreamcastDcpTab}" /></StackPanel>
+                </RadioButton>
+                <RadioButton Style="{StaticResource Tab}" Tag="1" Checked="OnTabChecked">
+                    <StackPanel><TextBlock Style="{StaticResource TabIcon}" Text="&#xE950;" /><TextBlock Text="{l:T dreamcastIpbinTab}" /></StackPanel>
+                </RadioButton>
+                <RadioButton Style="{StaticResource Tab}" Tag="2" Checked="OnTabChecked">
+                    <StackPanel><TextBlock Style="{StaticResource TabIcon}" Text="&#xE958;" /><TextBlock Text="{l:T dreamcastGdiTab}" /></StackPanel>
+                </RadioButton>
+            </UniformGrid>
+        </Border>
+
+        <Grid x:Name="Panels">
+
+            <!-- 0 · Apply DCP patch -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto" AllowDrop="True" Background="Transparent" Drop="OnDcpDrop">
+                <StackPanel Margin="24,8,24,24" MaxWidth="720">
+                    <TextBlock Style="{StaticResource Label}" Text="{l:T dreamcastDiscDir}" />
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource FolderButton}" Click="OnDcpPickDisc" />
+                        <TextBox x:Name="DcpDisc" Style="{StaticResource PathBox}" Text="..." />
+                    </DockPanel>
+
+                    <TextBlock Style="{StaticResource Label}" Text="{l:T dreamcastDcpFile}" />
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource FolderButton}" Click="OnDcpPickFile" />
+                        <TextBox x:Name="DcpFile" Style="{StaticResource PathBox}" Text="..." />
+                    </DockPanel>
+
+                    <StackPanel x:Name="DcpOutputPanel" Visibility="Collapsed">
+                        <TextBlock Style="{StaticResource Label}" Text="{l:T dreamcastOutputDir}" />
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Style="{StaticResource FolderButton}" Click="OnDcpPickOutput" />
+                            <TextBox x:Name="DcpOutput" Style="{StaticResource PathBox}" Text="..." />
+                        </DockPanel>
+                    </StackPanel>
+
+                    <CheckBox x:Name="DcpSameFolder" Content="{l:T dreamcastSameFolder}" IsChecked="True" Margin="0,16,0,0" Click="OnDcpSameFolderClick" />
+                    <TextBlock x:Name="DcpSameFolderHint" Style="{StaticResource Hint}" FontSize="12" Margin="28,4,0,0" />
+                    <CheckBox x:Name="DcpIgnoreChecksum" Content="{l:T patcherIgnoreChecksum}" Margin="0,12,0,0" />
+
+                    <Button x:Name="DcpApply" Style="{StaticResource AccentButton}" HorizontalAlignment="Left" Margin="0,24,0,0" IsEnabled="False" Click="OnDcpApply">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE90F;" FontSize="14" Margin="0,0,8,0" />
+                            <TextBlock Text="{l:T dreamcastApplyButton}" />
+                        </StackPanel>
+                    </Button>
+                    <ProgressBar x:Name="DcpProgress" Maximum="100" Height="6" Margin="0,16,0,0" Visibility="Collapsed" />
+
+                    <Border x:Name="DcpResult" Style="{StaticResource Card}" Padding="14" Margin="0,16,0,0" BorderBrush="{DynamicResource AccentLine}" Visibility="Collapsed">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE930;" FontSize="18" Foreground="{DynamicResource Accent}" Margin="0,0,10,0" />
+                            <TextBlock x:Name="DcpResultText" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 1 · IP.BIN editor -->
+            <ScrollViewer Visibility="Collapsed" VerticalScrollBarVisibility="Auto" AllowDrop="True" Background="Transparent" Drop="OnIpDrop">
+                <StackPanel Margin="24,8,24,24" MaxWidth="720">
+                    <TextBlock Style="{StaticResource Label}" Text="{l:T dreamcastIpbinFile}" />
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource FolderButton}" Click="OnIpPick" />
+                        <TextBox x:Name="IpPath" Style="{StaticResource PathBox}" Text="..." MinWidth="420" />
+                    </DockPanel>
+                    <Button x:Name="IpLoad" Style="{StaticResource AccentButton}" Content="{l:T dreamcastIpbinLoad}" HorizontalAlignment="Left" Margin="0,16,0,0" IsEnabled="False" Click="OnIpLoad" />
+
+                    <StackPanel x:Name="IpEditor" Visibility="Collapsed">
+                        <TextBlock Style="{StaticResource Label}" Text="{l:T dreamcastIpbinTitle}" Margin="0,24,0,8" />
+                        <TextBox x:Name="IpTitle" MaxLength="32" FontFamily="{StaticResource MonoFont}" />
+
+                        <Grid Margin="0,0,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource Label}" Text="{l:T dreamcastIpbinProductNumber}" />
+                                <TextBox x:Name="IpProductNumber" MaxLength="10" FontFamily="{StaticResource MonoFont}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Style="{StaticResource Label}" Text="{l:T dreamcastIpbinVersion}" />
+                                <TextBox x:Name="IpVersion" MaxLength="6" FontFamily="{StaticResource MonoFont}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="4">
+                                <TextBlock Style="{StaticResource Label}" Text="{l:T dreamcastIpbinDate}" />
+                                <TextBox x:Name="IpDate" MaxLength="8" FontFamily="{StaticResource MonoFont}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Style="{StaticResource Label}" Text="{l:T dreamcastIpbinRegion}" />
+                        <StackPanel Orientation="Horizontal">
+                            <CheckBox x:Name="IpJapan" Content="{l:T dreamcastIpbinRegionJapan}" Margin="0,0,24,0" />
+                            <CheckBox x:Name="IpUsa" Content="{l:T dreamcastIpbinRegionUSA}" Margin="0,0,24,0" />
+                            <CheckBox x:Name="IpEurope" Content="{l:T dreamcastIpbinRegionEurope}" Margin="0,0,24,0" />
+                            <Button Style="{StaticResource TextButton}" Content="{l:T dreamcastIpbinRegionFree}" Click="OnIpRegionFree" />
+                        </StackPanel>
+
+                        <DockPanel Margin="0,16,0,0">
+                            <CheckBox x:Name="IpVga" DockPanel.Dock="Right" Style="{StaticResource Switch}" />
+                            <TextBlock Text="{l:T dreamcastIpbinVga}" FontSize="14" VerticalAlignment="Center" />
+                        </DockPanel>
+
+                        <Button Style="{StaticResource AccentButton}" HorizontalAlignment="Left" Margin="0,24,0,0" Click="OnIpSave">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource Icon}" Text="&#xE74E;" FontSize="14" Margin="0,0,8,0" />
+                                <TextBlock Text="{l:T dreamcastIpbinSave}" />
+                            </StackPanel>
+                        </Button>
+                        <TextBlock x:Name="IpGdiHint" Style="{StaticResource Hint}" FontSize="12" Margin="0,8,0,0" Visibility="Collapsed"
+                                   Text="Loaded from a GDI: the edited IP.BIN is saved as a separate file, the disc image is left untouched." />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 2 · GDI info -->
+            <ScrollViewer Visibility="Collapsed" VerticalScrollBarVisibility="Auto" AllowDrop="True" Background="Transparent" Drop="OnGdiDrop">
+                <StackPanel Margin="24,8,24,24" MaxWidth="820">
+                    <TextBlock Style="{StaticResource Label}" Text="{l:T dreamcastGdiFile}" />
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource FolderButton}" Click="OnGdiPick" />
+                        <TextBox x:Name="GdiPath" Style="{StaticResource PathBox}" Text="..." MinWidth="420" />
+                    </DockPanel>
+                    <Button x:Name="GdiLoad" Style="{StaticResource AccentButton}" Content="{l:T dreamcastGdiLoad}" HorizontalAlignment="Left" Margin="0,16,0,0" IsEnabled="False" Click="OnGdiLoad" />
+
+                    <StackPanel x:Name="GdiTable" Visibility="Collapsed">
+                        <TextBlock Style="{StaticResource Label}" Text="{l:T dreamcastGdiTracks}" Margin="0,24,0,8" />
+                        <Border Style="{StaticResource Card}" Padding="0">
+                            <StackPanel>
+                                <Grid Margin="16,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="70" />
+                                        <ColumnDefinition Width="90" />
+                                        <ColumnDefinition Width="90" />
+                                        <ColumnDefinition Width="110" />
+                                        <ColumnDefinition />
+                                        <ColumnDefinition Width="90" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Style="{StaticResource HeaderCell}" Text="{l:T dreamcastGdiTrackNum}" />
+                                    <TextBlock Style="{StaticResource HeaderCell}" Grid.Column="1" Text="{l:T dreamcastGdiTrackLba}" />
+                                    <TextBlock Style="{StaticResource HeaderCell}" Grid.Column="2" Text="{l:T dreamcastGdiTrackType}" />
+                                    <TextBlock Style="{StaticResource HeaderCell}" Grid.Column="3" Text="{l:T dreamcastGdiTrackSize}" />
+                                    <TextBlock Style="{StaticResource HeaderCell}" Grid.Column="4" Text="{l:T dreamcastGdiTrackFile}" />
+                                </Grid>
+                                <ItemsControl x:Name="GdiTracks">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="16,10">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="70" />
+                                                        <ColumnDefinition Width="90" />
+                                                        <ColumnDefinition Width="90" />
+                                                        <ColumnDefinition Width="110" />
+                                                        <ColumnDefinition />
+                                                        <ColumnDefinition Width="90" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding Number}" FontWeight="Bold" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding Lba}" FontFamily="{StaticResource MonoFont}" />
+                                                    <Border Grid.Column="2" Background="{Binding TypeBrush}" CornerRadius="10" Padding="8,2" HorizontalAlignment="Left">
+                                                        <TextBlock Text="{Binding Type}" Foreground="White" FontSize="11" FontWeight="Bold" />
+                                                    </Border>
+                                                    <TextBlock Grid.Column="3" Text="{Binding SectorSize}" FontFamily="{StaticResource MonoFont}" />
+                                                    <TextBlock Grid.Column="4" Text="{Binding File}" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Grid.Column="5" Text="{Binding Size}" Foreground="{DynamicResource Text2}" HorizontalAlignment="Right" />
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
+</UserControl>

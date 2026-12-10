@@ -1,0 +1,228 @@
+{
+  "@@locale": "pt",
+  "appTitle": "OpenROM",
+  "appSubtitle": "Suíte Universal de Conversão de ROMs",
+  "convertButton": "Converter",
+  "convertButtonWithCount": "Converter ({count} Arquivos)",
+  "@convertButtonWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dropZoneHint": "Arraste e solte arquivos ROM aqui",
+  "dropZoneSubHint": "ou Clique para navegar",
+  "settingsTitle": "Configurações de Conversão",
+  "outputFormat": "Formato de Saída",
+  "compressionLevel": "Nível de Compressão",
+  "compressionNormal": "Normal",
+  "compressionHigh": "Alta",
+  "compressionMax": "Máxima",
+  "postProcessing": "Pós-Processamento",
+  "verifyAfterConversion": "Verificar após a conversão",
+  "outputDestination": "Destino de Saída",
+  "browse": "Navegar",
+  "statusWaiting": "Aguardando...",
+  "statusConverting": "Convertendo...",
+  "statusDone": "Concluído",
+  "statusFailed": "Falhou",
+  "aboutTitle": "Sobre o OpenROM",
+  "settingsScreen": "Configurações",
+  "aboutScreen": "Sobre",
+  "themeScreen": "Temas",
+  "errorCoreNotFound": "openrom-core não encontrado. Por favor, baixe o ZIP completo novamente.",
+  "errorUnsupportedFormat": "Este formato de arquivo não é suportado.",
+  "errorDiskSpace": "Espaço em disco insuficiente para esta conversão.",
+  "errorToolFailed": "A ferramenta de conversão (chdman/maxcso) fechou inesperadamente.",
+  "errorConversionFailed": "A conversão falhou. O arquivo ROM pode estar corrompido.",
+  "errorFileNotFound": "O arquivo de entrada foi movido ou removido.",
+  "errorOutputDirNotFound": "A pasta de saída selecionada não existe mais.",
+  "errorPermissionDenied": "O OpenROM não tem permissão para escrever na pasta de saída.",
+  "errorCorruptedFile": "O arquivo parece estar corrompido ou tem 0 bytes.",
+  "errorUnknown": "Ocorreu um erro inesperado.",
+  "errorDetailsLabel": "Detalhes",
+  "retryButton": "Tentar novamente",
+  "closeButton": "Fechar",
+  "reportBugButton": "Reportar Erro",
+  "clearQueue": "Limpar Fila",
+  "removeFile": "Remover",
+  "openOutputFolder": "Abrir Pasta de Saída",
+  "patcherTitle": "Aplicador de correções",
+  "patcherRomFile": "Arquivo ROM",
+  "patcherPatchFile": "Arquivo de correção",
+  "patcherOutputFile": "Arquivo de Saída",
+  "patcherSameFolder": "Mesma pasta do ROM",
+  "patcherIgnoreChecksum": "Ignorar erros de verificação",
+  "patcherApplyButton": "Aplicar correção",
+  "patcherSuccess": "Correção aplicada com sucesso!",
+  "patcherFormat": "Formato",
+  "patcherChecksumPassed": "passou",
+  "patcherChecksumSkipped": "ignorado",
+  "patcherDropHint": "Arraste e solte os arquivos ROM e Patch aqui",
+  "toolsTitle": "Ferramentas",
+  "compressorTitle": "Compressor de ROM",
+  "compressorAddFiles": "Adicionar arquivos",
+  "compressorAddFolder": "Adicionar pasta",
+  "compressorOutputFormat": "Formato de saída",
+  "compressorLevel": "Nível de compressão",
+  "compressorLevelFast": "Rápido",
+  "compressorLevelNormal": "Normal",
+  "compressorLevelUltra": "Ultra",
+  "compressorDeleteSource": "Excluir origem ao concluir",
+  "compressorSameFolder": "Mesma pasta de origem",
+  "compressorButton": "Comprimir ({count} arquivos)",
+  "@compressorButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compressorSkipped": "Ignorado (já comprimido)",
+  "m3uTitle": "Gerador M3U",
+  "m3uDropHint": "Solte os arquivos de disco aqui",
+  "m3uOutputLabel": "Pasta de saída",
+  "m3uButton": "Gerar M3U",
+  "m3uSuccess": "Criado: {filename}",
+  "@m3uSuccess": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "cueGeneratorTitle": "Gerador de CUE",
+  "cueGeneratorBinFile": "Arquivo BIN",
+  "cueGeneratorDetectedMode": "Modo detectado",
+  "cueGeneratorButton": "Gerar CUE",
+  "cueGeneratorSuccess": "Criado: {filename}",
+  "@cueGeneratorSuccess": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "binMergerTitle": "Unificador de BIN",
+  "binMergerCueFile": "Arquivo CUE (multifaixa)",
+  "binMergerDetected": "Detectado: {count} arquivos BIN",
+  "@binMergerDetected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "binMergerButton": "Unir BINs",
+  "binMergerSuccess": "Unido: {filename}",
+  "@binMergerSuccess": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "headerRemoverTitle": "Removedor de Cabeçalho",
+  "headerRemoverSystem": "Sistema",
+  "headerRemoverFound": "Cabeçalho encontrado",
+  "headerRemoverNotFound": "Nenhum cabeçalho encontrado",
+  "headerRemoverConfidence": "Confiança",
+  "headerRemoverBackup": "Manter cópia de segurança (.bak)",
+  "headerRemoverButton": "Remover Cabeçalho",
+  "headerRemoverSuccess": "ROM limpa: {filename}",
+  "@headerRemoverSuccess": {
+    "placeholders": {
+      "filename": {
+        "type": "String"
+      }
+    }
+  },
+  "headerRemoverNoHeader": "Nenhum cabeçalho de copiador detectado.",
+  "dreamcastTitle": "Dreamstime",
+  "dreamcastDcpTab": "Aplicar DCP",
+  "dreamcastIpbinTab": "Editor IP.BIN",
+  "dreamcastGdiTab": "Informações GDI",
+  "dreamcastDiscDir": "Diretório do disco",
+  "dreamcastDcpFile": "Arquivo de patch DCP",
+  "dreamcastOutputDir": "Diretório de saída",
+  "dreamcastApplyButton": "Aplicar patch DCP",
+  "dreamcastApplySuccess": "Patch DCP aplicado com sucesso!",
+  "dreamcastIpbinFile": "Arquivo IP.BIN ou GDI",
+  "dreamcastIpbinLoad": "Carregar",
+  "dreamcastIpbinSave": "Salvar alterações",
+  "dreamcastIpbinTitle": "Título do jogo",
+  "dreamcastIpbinProductNumber": "Número do produto",
+  "dreamcastIpbinVersion": "Versão",
+  "dreamcastIpbinDate": "Data de lançamento",
+  "dreamcastIpbinRegion": "Região",
+  "dreamcastIpbinRegionJapan": "Japão",
+  "dreamcastIpbinRegionUSA": "EUA",
+  "dreamcastIpbinRegionEurope": "Europa",
+  "dreamcastIpbinRegionFree": "Região livre",
+  "dreamcastIpbinVga": "Ativar VGA",
+  "dreamcastIpbinSaveSuccess": "IP.BIN salvo com sucesso!",
+  "dreamcastGdiFile": "Arquivo GDI",
+  "dreamcastGdiLoad": "Carregar GDI",
+  "dreamcastGdiTracks": "Faixas",
+  "dreamcastGdiTrackNum": "Faixa",
+  "dreamcastGdiTrackLba": "LBA",
+  "dreamcastGdiTrackType": "Tipo",
+  "dreamcastGdiTrackSize": "Tamanho do setor",
+  "dreamcastGdiTrackFile": "Arquivo",
+  "dreamcastGdiAudio": "Áudio",
+  "dreamcastGdiData": "Dados",
+  "dreamcastSameFolder": "Mesma pasta da origem",
+  "dreamcastBrowse": "Navegar",
+  "onlineFeaturesSection": "Recursos online",
+  "onlineFeaturesSub": "Todos os recursos são opcionais. Nenhum dado é coletado sem o seu consentimento.",
+  "autoUpdateTitle": "Verificar atualizações automaticamente",
+  "autoUpdateSub": "Verifica o GitHub na inicialização para uma versão mais recente",
+  "autoUpdateCheckNow": "Verificar agora",
+  "autoUpdateUpToDate": "Você está atualizado ({version})",
+  "@autoUpdateUpToDate": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "autoUpdateAvailable": "Atualização disponível: v{version}",
+  "@autoUpdateAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "autoUpdateDownload": "Baixar",
+  "raSection": "RetroAchievements",
+  "raEnabledTitle": "Ativar verificação de hash do RetroAchievements",
+  "raEnabledSub": "Verifica se a sua ROM é suportada antes de carregar",
+  "raUsername": "Nome de usuário",
+  "raApiKey": "Chave de API",
+  "raApiKeyHint": "Obtenha sua chave em retroachievements.org/settings",
+  "raHashChecking": "Verificando hash...",
+  "raHashFound": "✅ Suportado — {title} ({count} conquistas)",
+  "@raHashFound": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "raHashNotFound": "⚠️ Não encontrado no RetroAchievements",
+  "raHashError": "Erro: {msg}",
+  "@raHashError": {
+    "placeholders": {
+      "msg": {
+        "type": "String"
+      }
+    }
+  },
+  "raViewGame": "Ver no RA",
+  "raSaveCredentials": "Salvar"
+}
